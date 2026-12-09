@@ -1,0 +1,92 @@
+Python 3.15.1
+Lot : P1 (arrivee 0, duree 6, priorite 2), P2 (arrivee 1, duree 3, priorite 3), P3 (arrivee 2, duree 8, priorite 1), P4 (arrivee 3, duree 2, priorite 4)
+
+== FIFO
+   gantt : P1 0-6 | P2 6-9 | P3 9-17 | P4 17-19
+   P1 : finit 6, rotation 6, attente 0
+   P2 : finit 9, rotation 8, attente 5
+   P3 : finit 17, rotation 15, attente 7
+   P4 : finit 19, rotation 16, attente 14
+   rotation moyenne : 11,25   attente moyenne : 6,5
+
+== SJF sans preemption
+   gantt : P1 0-6 | P4 6-8 | P2 8-11 | P3 11-19
+   P1 : finit 6, rotation 6, attente 0
+   P2 : finit 11, rotation 10, attente 7
+   P3 : finit 19, rotation 17, attente 9
+   P4 : finit 8, rotation 5, attente 3
+   rotation moyenne : 9,5   attente moyenne : 4,75
+
+== SRTF
+   gantt : P1 0-1 | P2 1-4 | P4 4-6 | P1 6-11 | P3 11-19
+   P1 : finit 11, rotation 11, attente 5
+   P2 : finit 4, rotation 3, attente 0
+   P3 : finit 19, rotation 17, attente 9
+   P4 : finit 6, rotation 3, attente 1
+   rotation moyenne : 8,5   attente moyenne : 3,75
+
+== Priorite sans preemption
+   gantt : P1 0-6 | P3 6-14 | P2 14-17 | P4 17-19
+   P1 : finit 6, rotation 6, attente 0
+   P2 : finit 17, rotation 16, attente 13
+   P3 : finit 14, rotation 12, attente 4
+   P4 : finit 19, rotation 16, attente 14
+   rotation moyenne : 12,5   attente moyenne : 7,75
+
+== Priorite avec preemption
+   gantt : P1 0-2 | P3 2-10 | P1 10-14 | P2 14-17 | P4 17-19
+   P1 : finit 14, rotation 14, attente 8
+   P2 : finit 17, rotation 16, attente 13
+   P3 : finit 10, rotation 8, attente 0
+   P4 : finit 19, rotation 16, attente 14
+   rotation moyenne : 13,5   attente moyenne : 8,75
+
+== Tourniquet q=2 (nouveaux d'abord)
+   gantt : P1 0-2 | P2 2-4 | P3 4-6 | P1 6-8 | P4 8-10 | P2 10-11 | P3 11-13 | P1 13-15 | P3 15-19
+   P1 : finit 15, rotation 15, attente 9
+   P2 : finit 11, rotation 10, attente 7
+   P3 : finit 19, rotation 17, attente 9
+   P4 : finit 10, rotation 7, attente 5
+   rotation moyenne : 12,25   attente moyenne : 7,5
+   changements de contexte : 8
+
+== Tourniquet q=2 (interrompu d'abord)
+   gantt : P1 0-2 | P2 2-4 | P1 4-6 | P3 6-8 | P4 8-10 | P2 10-11 | P1 11-13 | P3 13-19
+   P1 : finit 13, rotation 13, attente 7
+   P2 : finit 11, rotation 10, attente 7
+   P3 : finit 19, rotation 17, attente 9
+   P4 : finit 10, rotation 7, attente 5
+   rotation moyenne : 11,75   attente moyenne : 7
+   changements de contexte : 7
+
+== Tourniquet q=9
+   gantt : P1 0-6 | P2 6-9 | P3 9-17 | P4 17-19
+   P1 : finit 6, rotation 6, attente 0
+   P2 : finit 9, rotation 8, attente 5
+   P3 : finit 17, rotation 15, attente 7
+   P4 : finit 19, rotation 16, attente 14
+   rotation moyenne : 11,25   attente moyenne : 6,5
+   changements de contexte : 3
+
+== Tourniquet q=1 : changements de contexte : 15
+
+== Famine : premier instant ou P4 tourne
+   sans vieillissement : P4 tourne a 24
+   vieillissement : +1 niveau toutes les 2 unites : P4 tourne a 6
+
+== FIFO avec entrees-sorties
+   gantt : P1 0-4 | P2 4-7 | P3 7-9 | P2 9-11 | P1 11-14
+   P1 : finit 14, rotation 14, attente 1
+   P2 : finit 11, rotation 10, attente 3
+   P3 : finit 9, rotation 7, attente 5
+   rotation moyenne : 10,33   attente moyenne : 3
+
+== Recapitulatif : attente moyenne
+   FIFO                                   6,5
+   SJF sans preemption                    4,75
+   SRTF                                   3,75
+   Priorite sans preemption               7,75
+   Priorite avec preemption               8,75
+   Tourniquet q=2 (nouveaux d'abord)      7,5
+   Tourniquet q=2 (interrompu d'abord)    7
+   Tourniquet q=9                         6,5

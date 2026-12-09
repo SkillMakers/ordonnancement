@@ -1,0 +1,21 @@
+test_entrees_sorties (test_ordonnancement.TestCorrigesDeLaVideo.test_entrees_sorties) ... ok
+test_famine_et_vieillissement (test_ordonnancement.TestCorrigesDeLaVideo.test_famine_et_vieillissement) ... ok
+test_gantt_srtf (test_ordonnancement.TestCorrigesDeLaVideo.test_gantt_srtf) ... ok
+test_moyennes_du_lot (test_ordonnancement.TestCorrigesDeLaVideo.test_moyennes_du_lot) ... ok
+test_quantum_nul_refuse (test_ordonnancement.TestCorrigesDeLaVideo.test_quantum_nul_refuse) ... ok
+test_quantum_trop_grand_redonne_fifo (test_ordonnancement.TestCorrigesDeLaVideo.test_quantum_trop_grand_redonne_fifo) ... ok
+test_quantum_un_multiplie_les_changements (test_ordonnancement.TestCorrigesDeLaVideo.test_quantum_un_multiplie_les_changements) ... ok
+test_tourniquet_les_deux_conventions (test_ordonnancement.TestCorrigesDeLaVideo.test_tourniquet_les_deux_conventions) ... ok
+test_attentes_positives_et_temps_conserve (test_ordonnancement.TestProprietes.test_attentes_positives_et_temps_conserve) ... ok
+test_jamais_deux_processus_en_meme_temps (test_ordonnancement.TestProprietes.test_jamais_deux_processus_en_meme_temps) ... ok
+test_srtf_jamais_pire_que_les_autres (test_ordonnancement.TestProprietes.test_srtf_jamais_pire_que_les_autres) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.230s
+
+OK
+
+--- Python 3.11
+Ran 11 tests in 0.303s
+
+OK
